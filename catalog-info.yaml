@@ -1,0 +1,41 @@
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: claims-mainframe
+  description: claims-mainframe of Larchfield Mutual
+  annotations:
+    backstage.io/source-location: dir:claims-mainframe
+spec:
+  type: service
+  lifecycle: production
+  owner: group:claims-platform
+  system: larchfield-core
+  language: cobol
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: policy-service
+  description: policy-service of Larchfield Mutual
+  annotations:
+    backstage.io/source-location: dir:policy-service
+spec:
+  type: service
+  lifecycle: production
+  owner: group:policy-team
+  system: larchfield-core
+  language: java
+---
+apiVersion: backstage.io/v1alpha1
+kind: Component
+metadata:
+  name: payments-service
+  description: payments-service of Larchfield Mutual
+  annotations:
+    backstage.io/source-location: dir:payments-service
+spec:
+  type: service
+  lifecycle: production
+  owner: group:payments-team
+  system: larchfield-core
+  language: python

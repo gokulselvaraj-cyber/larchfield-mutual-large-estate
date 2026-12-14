@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title th:text="${title}">Policies</title></head>
+<body>
+<h1 th:text="${title}">Policies</h1>
+<table>
+<tr th:each="p : ${policies}"><td th:text="${p.policyNo}"></td><td th:text="${p.status}"></td></tr>
+</table>
+</body>
+</html>

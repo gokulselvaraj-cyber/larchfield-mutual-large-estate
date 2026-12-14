@@ -1,0 +1,12 @@
+server:
+  port: 8080
+spring:
+  datasource:
+    url: jdbc:postgresql://policy-db:5432/policy
+    username: policy_app
+    password: ${POLICY_DB_PASSWORD}
+  kafka:
+    bootstrap-servers: kafka:9092
+larchfield:
+  claims:
+    gateway-url: http://claims-gateway:8090

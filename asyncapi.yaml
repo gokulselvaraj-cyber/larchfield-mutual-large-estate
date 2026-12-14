@@ -1,0 +1,448 @@
+asyncapi: 2.6.0
+info:
+  title: Larchfield events
+  version: '1.0'
+channels:
+  broker.feed.v0:
+    subscribe:
+      summary: Read by LegacyBrokerFeedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.agent.created:
+    publish:
+      summary: Written by AgentController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_agent_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.bank.created:
+    publish:
+      summary: Written by payments.api_ext.create_bank
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvBankCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.beneficiary.created:
+    publish:
+      summary: Written by BeneficiaryController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_beneficiary_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.branch.created:
+    publish:
+      summary: Written by BranchController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_branch_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.card.created:
+    publish:
+      summary: Written by payments.api_ext.create_card
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvCardCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.chargeback.created:
+    publish:
+      summary: Written by payments.api_ext.create_chargeback
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvChargebackCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.currency.created:
+    publish:
+      summary: Written by payments.api_ext.create_currency
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvCurrencyCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.discount.created:
+    publish:
+      summary: Written by DiscountController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_discount_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.driver.created:
+    publish:
+      summary: Written by DriverController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_driver_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.fee.created:
+    publish:
+      summary: Written by payments.api_ext.create_fee
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvFeeCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.mandate.created:
+    publish:
+      summary: Written by payments.api_ext.create_mandate
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvMandateCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.property.created:
+    publish:
+      summary: Written by PropertyController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_property_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.reminder.created:
+    publish:
+      summary: Written by ReminderController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_reminder_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.remittance.created:
+    publish:
+      summary: Written by payments.api_ext.create_remittance
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvRemittanceCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.settlement.created:
+    publish:
+      summary: Written by payments.api_ext.create_settlement
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvSettlementCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.statement.created:
+    publish:
+      summary: Written by payments.api_ext.create_statement
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvStatementCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.surcharge.created:
+    publish:
+      summary: Written by SurchargeController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_surcharge_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.tax.created:
+    publish:
+      summary: Written by payments.api_ext.create_tax
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EvTaxCreatedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.territory.created:
+    publish:
+      summary: Written by TerritoryController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_territory_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  ev.vehicle.created:
+    publish:
+      summary: Written by VehicleController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_ev_vehicle_created
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  payment.failed:
+    publish:
+      summary: Written by payments.api.webhook
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by PaymentFailedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  payment.received:
+    publish:
+      summary: Written by payments.api.webhook
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by PaymentReceivedConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  policy.cancelled:
+    publish:
+      summary: Written by PolicyController.cancel
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_policy_cancelled
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  policy.document.stored:
+    publish:
+      summary: Written by DocumentController.store
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  policy.endorsed:
+    publish:
+      summary: Written by EndorsementController.create
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by EndorsementAuditConsumer.onMessage
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+  policy.issued:
+    publish:
+      summary: Written by PolicyController.issue
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string
+    subscribe:
+      summary: Read by payments.consumers.on_policy_issued
+      message:
+        payload:
+          type: object
+          properties:
+            id:
+              type: string

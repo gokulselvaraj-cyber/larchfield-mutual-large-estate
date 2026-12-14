@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html>
+<body>
+<button id="pay-now" onclick="payNow()">Pay now</button>
+<script>
+function payNow() { fetch('/payments', {method: 'POST', body: JSON.stringify({amount: 100})}); }
+</script>
+</body>
+</html>

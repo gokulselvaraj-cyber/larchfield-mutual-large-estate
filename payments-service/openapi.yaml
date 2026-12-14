@@ -1,0 +1,594 @@
+openapi: 3.0.3
+info:
+  title: Payments service
+  version: '1.0'
+  description: HTTP contract of the payments service of Larchfield Mutual.
+paths:
+  /invoices:
+    post:
+      operationId: payments_api_create_invoice
+      summary: POST /invoices
+      description: Handled by payments.api.create_invoice in payments-service/payments/api.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /invoices/{invoice_id}:
+    get:
+      operationId: payments_api_get_invoice
+      summary: GET /invoices/{invoice_id}
+      description: Handled by payments.api.get_invoice in payments-service/payments/api.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /payments:
+    post:
+      operationId: payments_api_post_payment
+      summary: POST /payments
+      description: Handled by payments.api.post_payment in payments-service/payments/api.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /payments/{payment_id}:
+    get:
+      operationId: payments_api_get_payment
+      summary: GET /payments/{payment_id}
+      description: Handled by payments.api.get_payment in payments-service/payments/api.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /payments/webhook:
+    post:
+      operationId: payments_api_webhook
+      summary: POST /payments/webhook
+      description: Handled by payments.api.webhook in payments-service/payments/api.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /refunds:
+    post:
+      operationId: payments_api_create_refund
+      summary: POST /refunds
+      description: Handled by payments.api.create_refund in payments-service/payments/api.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /ledger/{policy_no}:
+    get:
+      operationId: payments_api_get_ledger
+      summary: GET /ledger/{policy_no}
+      description: Handled by payments.api.get_ledger in payments-service/payments/api.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /health:
+    get:
+      operationId: payments_api_health
+      summary: GET /health
+      description: Handled by payments.api.health in payments-service/payments/api.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /mandates/{item_id}:
+    get:
+      operationId: payments_api_ext_get_mandate
+      summary: GET /mandates/{item_id}
+      description: Handled by payments.api_ext.get_mandate in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /mandates:
+    post:
+      operationId: payments_api_ext_create_mandate
+      summary: POST /mandates
+      description: Handled by payments.api_ext.create_mandate in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /chargebacks/{item_id}:
+    get:
+      operationId: payments_api_ext_get_chargeback
+      summary: GET /chargebacks/{item_id}
+      description: Handled by payments.api_ext.get_chargeback in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /chargebacks:
+    post:
+      operationId: payments_api_ext_create_chargeback
+      summary: POST /chargebacks
+      description: Handled by payments.api_ext.create_chargeback in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /fees/{item_id}:
+    get:
+      operationId: payments_api_ext_get_fee
+      summary: GET /fees/{item_id}
+      description: Handled by payments.api_ext.get_fee in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /fees:
+    post:
+      operationId: payments_api_ext_create_fee
+      summary: POST /fees
+      description: Handled by payments.api_ext.create_fee in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /taxs/{item_id}:
+    get:
+      operationId: payments_api_ext_get_tax
+      summary: GET /taxs/{item_id}
+      description: Handled by payments.api_ext.get_tax in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /taxs:
+    post:
+      operationId: payments_api_ext_create_tax
+      summary: POST /taxs
+      description: Handled by payments.api_ext.create_tax in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /currencys/{item_id}:
+    get:
+      operationId: payments_api_ext_get_currency
+      summary: GET /currencys/{item_id}
+      description: Handled by payments.api_ext.get_currency in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /currencys:
+    post:
+      operationId: payments_api_ext_create_currency
+      summary: POST /currencys
+      description: Handled by payments.api_ext.create_currency in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /banks/{item_id}:
+    get:
+      operationId: payments_api_ext_get_bank
+      summary: GET /banks/{item_id}
+      description: Handled by payments.api_ext.get_bank in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /banks:
+    post:
+      operationId: payments_api_ext_create_bank
+      summary: POST /banks
+      description: Handled by payments.api_ext.create_bank in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /cards/{item_id}:
+    get:
+      operationId: payments_api_ext_get_card
+      summary: GET /cards/{item_id}
+      description: Handled by payments.api_ext.get_card in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /cards:
+    post:
+      operationId: payments_api_ext_create_card
+      summary: POST /cards
+      description: Handled by payments.api_ext.create_card in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /remittances/{item_id}:
+    get:
+      operationId: payments_api_ext_get_remittance
+      summary: GET /remittances/{item_id}
+      description: Handled by payments.api_ext.get_remittance in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /remittances:
+    post:
+      operationId: payments_api_ext_create_remittance
+      summary: POST /remittances
+      description: Handled by payments.api_ext.create_remittance in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /settlements/{item_id}:
+    get:
+      operationId: payments_api_ext_get_settlement
+      summary: GET /settlements/{item_id}
+      description: Handled by payments.api_ext.get_settlement in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /settlements:
+    post:
+      operationId: payments_api_ext_create_settlement
+      summary: POST /settlements
+      description: Handled by payments.api_ext.create_settlement in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /statements/{item_id}:
+    get:
+      operationId: payments_api_ext_get_statement
+      summary: GET /statements/{item_id}
+      description: Handled by payments.api_ext.get_statement in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /statements:
+    post:
+      operationId: payments_api_ext_create_statement
+      summary: POST /statements
+      description: Handled by payments.api_ext.create_statement in payments-service/payments/api_ext.py.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found

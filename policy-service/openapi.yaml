@@ -1,0 +1,877 @@
+openapi: 3.0.3
+info:
+  title: Policy service
+  version: '1.0'
+  description: HTTP contract of the policy service of Larchfield Mutual.
+paths:
+  /policies/{id}:
+    get:
+      operationId: PolicyController_get
+      summary: GET /policies/{id}
+      description: Handled by PolicyController.get in policy-service/src/main/java/com/larchfield/policy/web/PolicyController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: PolicyController_update
+      summary: PUT /policies/{id}
+      description: Handled by PolicyController.update in policy-service/src/main/java/com/larchfield/policy/web/PolicyController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /policies:
+    post:
+      operationId: PolicyController_issue
+      summary: POST /policies
+      description: Handled by PolicyController.issue in policy-service/src/main/java/com/larchfield/policy/web/PolicyController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /policies/{id}/renew:
+    post:
+      operationId: PolicyController_renew
+      summary: POST /policies/{id}/renew
+      description: Handled by PolicyController.renew in policy-service/src/main/java/com/larchfield/policy/web/PolicyController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /policies/{id}/cancel:
+    post:
+      operationId: PolicyController_cancel
+      summary: POST /policies/{id}/cancel
+      description: Handled by PolicyController.cancel in policy-service/src/main/java/com/larchfield/policy/web/PolicyController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /policies/{id}/coverages:
+    get:
+      operationId: CoverageController_list
+      summary: GET /policies/{id}/coverages
+      description: Handled by CoverageController.list in policy-service/src/main/java/com/larchfield/policy/web/CoverageController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /quotes:
+    post:
+      operationId: QuoteController_create
+      summary: POST /quotes
+      description: Handled by QuoteController.create in policy-service/src/main/java/com/larchfield/policy/web/QuoteController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /quotes/{id}:
+    get:
+      operationId: QuoteController_get
+      summary: GET /quotes/{id}
+      description: Handled by QuoteController.get in policy-service/src/main/java/com/larchfield/policy/web/QuoteController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /endorsements:
+    post:
+      operationId: EndorsementController_create
+      summary: POST /endorsements
+      description: Handled by EndorsementController.create in policy-service/src/main/java/com/larchfield/policy/web/EndorsementController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /customers/{id}/policies:
+    get:
+      operationId: CustomerController_policies
+      summary: GET /customers/{id}/policies
+      description: Handled by CustomerController.policies in policy-service/src/main/java/com/larchfield/policy/web/CustomerController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /policies/{id}/documents:
+    post:
+      operationId: DocumentController_store
+      summary: POST /policies/{id}/documents
+      description: Handled by DocumentController.store in policy-service/src/main/java/com/larchfield/policy/web/DocumentController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /rates/{product}:
+    get:
+      operationId: RateController_get
+      summary: GET /rates/{product}
+      description: Handled by RateController.get in policy-service/src/main/java/com/larchfield/policy/web/RateController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /beneficiarys/{id}:
+    get:
+      operationId: BeneficiaryController_get
+      summary: GET /beneficiarys/{id}
+      description: Handled by BeneficiaryController.get in policy-service/src/main/java/com/larchfield/policy/web/BeneficiaryController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: BeneficiaryController_update
+      summary: PUT /beneficiarys/{id}
+      description: Handled by BeneficiaryController.update in policy-service/src/main/java/com/larchfield/policy/web/BeneficiaryController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /beneficiarys:
+    post:
+      operationId: BeneficiaryController_create
+      summary: POST /beneficiarys
+      description: Handled by BeneficiaryController.create in policy-service/src/main/java/com/larchfield/policy/web/BeneficiaryController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /vehicles/{id}:
+    get:
+      operationId: VehicleController_get
+      summary: GET /vehicles/{id}
+      description: Handled by VehicleController.get in policy-service/src/main/java/com/larchfield/policy/web/VehicleController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: VehicleController_update
+      summary: PUT /vehicles/{id}
+      description: Handled by VehicleController.update in policy-service/src/main/java/com/larchfield/policy/web/VehicleController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /vehicles:
+    post:
+      operationId: VehicleController_create
+      summary: POST /vehicles
+      description: Handled by VehicleController.create in policy-service/src/main/java/com/larchfield/policy/web/VehicleController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /propertys/{id}:
+    get:
+      operationId: PropertyController_get
+      summary: GET /propertys/{id}
+      description: Handled by PropertyController.get in policy-service/src/main/java/com/larchfield/policy/web/PropertyController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: PropertyController_update
+      summary: PUT /propertys/{id}
+      description: Handled by PropertyController.update in policy-service/src/main/java/com/larchfield/policy/web/PropertyController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /propertys:
+    post:
+      operationId: PropertyController_create
+      summary: POST /propertys
+      description: Handled by PropertyController.create in policy-service/src/main/java/com/larchfield/policy/web/PropertyController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /drivers/{id}:
+    get:
+      operationId: DriverController_get
+      summary: GET /drivers/{id}
+      description: Handled by DriverController.get in policy-service/src/main/java/com/larchfield/policy/web/DriverController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: DriverController_update
+      summary: PUT /drivers/{id}
+      description: Handled by DriverController.update in policy-service/src/main/java/com/larchfield/policy/web/DriverController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /drivers:
+    post:
+      operationId: DriverController_create
+      summary: POST /drivers
+      description: Handled by DriverController.create in policy-service/src/main/java/com/larchfield/policy/web/DriverController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /discounts/{id}:
+    get:
+      operationId: DiscountController_get
+      summary: GET /discounts/{id}
+      description: Handled by DiscountController.get in policy-service/src/main/java/com/larchfield/policy/web/DiscountController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: DiscountController_update
+      summary: PUT /discounts/{id}
+      description: Handled by DiscountController.update in policy-service/src/main/java/com/larchfield/policy/web/DiscountController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /discounts:
+    post:
+      operationId: DiscountController_create
+      summary: POST /discounts
+      description: Handled by DiscountController.create in policy-service/src/main/java/com/larchfield/policy/web/DiscountController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /surcharges/{id}:
+    get:
+      operationId: SurchargeController_get
+      summary: GET /surcharges/{id}
+      description: Handled by SurchargeController.get in policy-service/src/main/java/com/larchfield/policy/web/SurchargeController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: SurchargeController_update
+      summary: PUT /surcharges/{id}
+      description: Handled by SurchargeController.update in policy-service/src/main/java/com/larchfield/policy/web/SurchargeController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /surcharges:
+    post:
+      operationId: SurchargeController_create
+      summary: POST /surcharges
+      description: Handled by SurchargeController.create in policy-service/src/main/java/com/larchfield/policy/web/SurchargeController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /agents/{id}:
+    get:
+      operationId: AgentController_get
+      summary: GET /agents/{id}
+      description: Handled by AgentController.get in policy-service/src/main/java/com/larchfield/policy/web/AgentController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: AgentController_update
+      summary: PUT /agents/{id}
+      description: Handled by AgentController.update in policy-service/src/main/java/com/larchfield/policy/web/AgentController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /agents:
+    post:
+      operationId: AgentController_create
+      summary: POST /agents
+      description: Handled by AgentController.create in policy-service/src/main/java/com/larchfield/policy/web/AgentController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /branchs/{id}:
+    get:
+      operationId: BranchController_get
+      summary: GET /branchs/{id}
+      description: Handled by BranchController.get in policy-service/src/main/java/com/larchfield/policy/web/BranchController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: BranchController_update
+      summary: PUT /branchs/{id}
+      description: Handled by BranchController.update in policy-service/src/main/java/com/larchfield/policy/web/BranchController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /branchs:
+    post:
+      operationId: BranchController_create
+      summary: POST /branchs
+      description: Handled by BranchController.create in policy-service/src/main/java/com/larchfield/policy/web/BranchController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /territorys/{id}:
+    get:
+      operationId: TerritoryController_get
+      summary: GET /territorys/{id}
+      description: Handled by TerritoryController.get in policy-service/src/main/java/com/larchfield/policy/web/TerritoryController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: TerritoryController_update
+      summary: PUT /territorys/{id}
+      description: Handled by TerritoryController.update in policy-service/src/main/java/com/larchfield/policy/web/TerritoryController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /territorys:
+    post:
+      operationId: TerritoryController_create
+      summary: POST /territorys
+      description: Handled by TerritoryController.create in policy-service/src/main/java/com/larchfield/policy/web/TerritoryController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /reminders/{id}:
+    get:
+      operationId: ReminderController_get
+      summary: GET /reminders/{id}
+      description: Handled by ReminderController.get in policy-service/src/main/java/com/larchfield/policy/web/ReminderController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+    put:
+      operationId: ReminderController_update
+      summary: PUT /reminders/{id}
+      description: Handled by ReminderController.update in policy-service/src/main/java/com/larchfield/policy/web/ReminderController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found
+  /reminders:
+    post:
+      operationId: ReminderController_create
+      summary: POST /reminders
+      description: Handled by ReminderController.create in policy-service/src/main/java/com/larchfield/policy/web/ReminderController.java.
+      responses:
+        '200':
+          description: Success
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  id:
+                    type: string
+                  status:
+                    type: string
+        '400':
+          description: The request failed validation
+        '404':
+          description: Not found

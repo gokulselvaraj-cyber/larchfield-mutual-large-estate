@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: policy-service
+  labels:
+    app: policy-service
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: policy-service
+  template:
+    metadata:
+      labels:
+        app: policy-service
+    spec:
+      containers:
+        - name: policy-service
+          image: registry.example.com/larchfield/policy-service:3.4.0
+          ports:
+            - containerPort: 8080
+          env:
+            - name: POLICY_DB_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: policy-db
+                  key: password

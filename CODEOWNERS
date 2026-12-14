@@ -1,0 +1,6 @@
+# Owners by folder
+/claims-mainframe/ @larchfield/claims-platform
+/policy-service/ @larchfield/policy-team
+/payments-service/ @larchfield/payments-team
+/admin-ui/ @larchfield/policy-team
+/docs/ @larchfield/claims-platform @larchfield/policy-team @larchfield/payments-team

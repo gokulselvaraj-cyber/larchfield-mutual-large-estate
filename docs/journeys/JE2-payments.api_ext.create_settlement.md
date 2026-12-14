@@ -1,0 +1,35 @@
+# Journey JE2-payments.api_ext.create_settlement: POST /settlements
+
+Application: Payments (Python). Owner: payments-team team. Entry kind: JE2.
+
+## What happens
+
+In this journey a client calls the HTTP route and the handler runs. It has 2 steps; the order below is the order the code calls them.
+
+## Steps
+
+| Step | Unit | File | Line | Called from |
+|---|---|---|---|---|
+| 1 | `payments.api_ext.create_settlement` | `payments-service/payments/api_ext.py` | 112 | `payments-service/payments/api_ext.py` line 111 |
+| 2 | `payments.ext_settlement.create` | `payments-service/payments/ext_settlement.py` | 16 | `payments-service/payments/api_ext.py` line 113 |
+
+## Data
+
+Reads: nothing.
+
+Writes: `ext_settlement`.
+
+## Hand-overs
+
+- By `channel` on `ev.settlement.created` at `payments-service/payments/api_ext.py` line 114: hands over to JE3-EvSettlementCreatedConsumer.
+
+## Known gaps
+
+None.
+
+## Notes for the operator
+
+Step 1, `payments.api_ext.create_settlement`: check the log of this step first when the journey fails; it sits in `payments-service/payments/api_ext.py` near line 112. The payments-team team keeps its unit tests next to the source and reviews every change to it.
+
+Step 2, `payments.ext_settlement.create`: check the log of this step first when the journey fails; it sits in `payments-service/payments/ext_settlement.py` near line 16. The payments-team team keeps its unit tests next to the source and reviews every change to it.
+
